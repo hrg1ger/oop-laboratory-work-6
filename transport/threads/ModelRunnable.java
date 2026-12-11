@@ -10,7 +10,7 @@ public class ModelRunnable implements Runnable {
     @Override
     public void run() {
         try {
-            while (true) {
+            while (_synchronizer.canPrintModel()) {
                 _synchronizer.printModel();
             }
         } catch (InterruptedException e) { }

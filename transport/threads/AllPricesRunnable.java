@@ -1,18 +1,29 @@
 package transport.threads;
 
-public class AllPricesRunnable implements Runnable {
-    private final LockSynchronizer _synchronizer;
+import java.util.concurrent.locks.ReentrantLock;
 
-    public AllPricesRunnable(LockSynchronizer synchronizer) {
-        _synchronizer = synchronizer;
+import transport.Vehicle;
+
+public class AllPricesRunnable implements Runnable {
+    private final Vehicle _vehicle;
+    private final ReentrantLock _lock;
+
+    public AllPricesRunnable(Vehicle vehicle, ReentrantLock lock) {
+        _vehicle = vehicle;
+        _lock = lock;
     }
 
     @Override
     public void run() {
+        _lock.lock();
+
         try {
-            _synchronizer.printPrices();
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
+            for (double price : _vehicle.getModelPrices()) {
+                System.out.println("Цена: " + price);
+            }
+        } finally {
+            _lock.unlock();
         }
     }
 }
+

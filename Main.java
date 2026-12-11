@@ -1,25 +1,26 @@
 import java.util.concurrent.*;
+import java.util.concurrent.locks.ReentrantLock;
 
 import transport.*;
 import transport.threads.*;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        System.out.println("=================================================");
-        System.out.println("=================== ЗАДАНИЕ 1 ===================");
-        System.out.println("=================================================");
-
-        int size = 5000;
-
-        Vehicle vehicle = new Car("Toyota", size);
-        PriceThread priceThread = new PriceThread(vehicle);
-        ModelThread modelThread = new ModelThread(vehicle);
-
-        priceThread.setPriority(Thread.MAX_PRIORITY);
-        modelThread.setPriority(Thread.MIN_PRIORITY);
-
-        priceThread.start();
-        modelThread.start();
+//        System.out.println("=================================================");
+//        System.out.println("=================== ЗАДАНИЕ 1 ===================");
+//        System.out.println("=================================================");
+//
+//        int size = 5000;
+//
+//        Vehicle vehicle = new Car("Toyota", size);
+//        PriceThread priceThread = new PriceThread(vehicle);
+//        ModelThread modelThread = new ModelThread(vehicle);
+//
+//        priceThread.setPriority(Thread.MAX_PRIORITY);
+//        modelThread.setPriority(Thread.MIN_PRIORITY);
+//
+//        priceThread.start();
+//        modelThread.start();
 
 //        System.out.println("=================================================");
 //        System.out.println("=================== ЗАДАНИЕ 2 ===================");
@@ -38,23 +39,20 @@ public class Main {
 //        modelThread.start();
 //        priceThread.start();
 
-//        System.out.println("=================================================");
-//        System.out.println("=================== ЗАДАНИЕ 3 ===================");
-//        System.out.println("=================================================");
-//
-//        int size = 10;
-//
-//        Vehicle vehicle = new Car("Toyota", size);
-//        LockSynchronizer synchronizer = new LockSynchronizer(vehicle);
-//
-//        Thread modelsThread = new Thread(new AllModelsRunnable(synchronizer));
-//        Thread pricesThread = new Thread(new AllPricesRunnable(synchronizer));
-//
-//        pricesThread.setPriority(Thread.MAX_PRIORITY);
-//        modelsThread.setPriority(Thread.MIN_PRIORITY);
-//
-//        pricesThread.start();
-//        modelsThread.start();
+        System.out.println("=================================================");
+        System.out.println("=================== ЗАДАНИЕ 3 ===================");
+        System.out.println("=================================================");
+
+        int size = 10;
+
+        Vehicle car = new Car("Toyota", size);
+        ReentrantLock lock = new ReentrantLock();
+
+        Thread models = new Thread(new AllModelsRunnable(car, lock), "ModelsRunnable");
+        Thread prices = new Thread(new AllPricesRunnable(car, lock), "PricesRunnable");
+
+        models.start();
+        prices.start();
 
 //        System.out.println("=================================================");
 //        System.out.println("=================== ЗАДАНИЕ 4 ===================");
@@ -79,8 +77,8 @@ public class Main {
 //        System.out.println("=================== ЗАДАНИЕ 5 ===================");
 //        System.out.println("=================================================");
 //
-//        int capacity = 4;
-//        boolean useAdd = false;
+//        int capacity = 1;
+//        boolean useAdd = true;
 //
 //        String[] files = {
 //                "marks/mark_1.txt",

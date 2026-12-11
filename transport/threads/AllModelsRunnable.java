@@ -1,14 +1,28 @@
 package transport.threads;
 
-public class AllModelsRunnable implements Runnable {
-    private final LockSynchronizer _synchronizer;
+import java.util.concurrent.locks.ReentrantLock;
 
-    public AllModelsRunnable(LockSynchronizer synchronizer) {
-        _synchronizer = synchronizer;
+import transport.Vehicle;
+
+public class AllModelsRunnable implements Runnable {
+    private final Vehicle _vehicle;
+    private final ReentrantLock _lock;
+
+    public AllModelsRunnable(Vehicle vehicle, ReentrantLock lock) {
+        _vehicle = vehicle;
+        _lock = lock;
     }
 
     @Override
     public void run() {
-        _synchronizer.printModels();
+        _lock.lock();
+
+        try {
+            for (String name : _vehicle.getModelNames()) {
+                System.out.println("Модель: " + name);
+            }
+        } finally {
+            _lock.unlock();
+        }
     }
 }

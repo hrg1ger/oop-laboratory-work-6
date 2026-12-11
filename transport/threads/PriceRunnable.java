@@ -10,7 +10,7 @@ public class PriceRunnable implements Runnable {
     @Override
     public void run() {
         try {
-            while (true) {
+            while (_synchronizer.canPrintPrice()) {
                 _synchronizer.printPrice();
             }
         } catch (InterruptedException e) { }
